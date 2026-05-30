@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+<h2>🏟️ Estadios sede en México</h2>
+<p class="muted">
+Conoce los estadios mexicanos que recibirán partidos del Mundial 2026.
+</p>
+
+<div class="stadium-grid">
+  <% estadios.forEach(e => { %>
+    <article class="stadium-card">
+      <img src="<%= e.ruta_imagen || '/img/estadios/azteca.jpg' %>" alt="<%= e.nombre_estadio %>">
+
+      <div class="content">
+        <h3><%= e.nombre_estadio %></h3>
+        <p><strong>Capacidad:</strong> <%= e.capacidad %></p>
+        <p><strong>Dirección:</strong> <%= e.direccion %></p>
+        <p><strong>Ciudad:</strong> <%= e.nombre_ciudad %>, <%= e.estado %></p>
+      </div>
+    </article>
+  <% }) %>
+</div>
+
+<%- include('partials/footer') %>

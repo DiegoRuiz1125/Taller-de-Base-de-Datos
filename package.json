@@ -1,0 +1,17 @@
+{
+  "name": "plan-mundial-web",
+  "version": "1.0.0",
+  "description": "Página web Plan Mundial MX conectada a PostgreSQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.19.0",
+    "pg": "^8.12.0"
+  }
+}

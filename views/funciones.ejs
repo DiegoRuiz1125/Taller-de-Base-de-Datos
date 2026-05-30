@@ -1,0 +1,61 @@
+<%- include('partials/header') %>
+
+<h2>📊 Estadísticas del Mundial</h2>
+
+<p class="muted">
+Consulta indicadores generados mediante funciones
+almacenadas de PostgreSQL.
+</p>
+
+<form class="form-card" method="POST" action="/funciones">
+  <label>Selecciona una ciudad</label>
+  <select name="id_ciudad" required>
+    <% ciudades.forEach(c => { %>
+      <option value="<%= c.id_ciudad %>"><%= c.nombre_ciudad %></option>
+    <% }) %>
+  </select>
+  <button class="btn" type="submit">Ejecutar funciones</button>
+</form>
+
+<% if (estadisticas.totalPartidos !== null) { %>
+  <section class="stats">
+    <article>
+      <span>Total de partidos registrados</span>
+      <strong><%= estadisticas.totalPartidos %></strong>
+    </article>
+    <article>
+      <span>Restaurantes disponibles</span>
+      <strong><%= estadisticas.totalRestaurantes %></strong>
+    </article>
+    <article>
+      <span>Lugares turísticos disponibles</span>
+      <strong><%= estadisticas.totalLugares %></strong>
+    </article>
+  </section>
+
+  <h3>Partidos programados en la ciudad seleccionada</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Fase</th>
+        <th>Partido</th>
+        <th>Estadio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% estadisticas.partidosCiudad.forEach(p => { %>
+        <tr>
+          <td><%= p.fecha.toISOString ? p.fecha.toISOString().slice(0,10) : p.fecha %></td>
+          <td><%= p.hora %></td>
+          <td><%= p.fase %></td>
+          <td><%= p.equipo_local %> vs <%= p.equipo_visitante %></td>
+          <td><%= p.estadio %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('partials/footer') %>

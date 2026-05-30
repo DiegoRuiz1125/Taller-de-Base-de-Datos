@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Plan Mundial MX</title>
+<link rel="stylesheet" href="/css/estilos.css?v=999">
+<link rel="stylesheet" href="/css/estilos.css?v=999">
+<link rel="icon" href="/img/brand/logopm.png"></head>
+
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-left">
+        <img
+          src="/img/brand/logopm.png"
+          alt="Plan Mundial MX"
+          class="logo"
+        >
+
+        <div class="brand-text">
+          <h1>Plan Mundial MX</h1>
+          <span>Plataforma turística para el Mundial 2026</span>
+        </div>
+      </div>
+
+      <% if(usuario){ %>
+        <div class="user-pill">
+          👤 <%= usuario.nombre %> <%= usuario.apellido %> · <%= usuario.tipo_usuario %>
+        </div>
+      <% } %>
+    </div>
+
+    <nav>
+      <a href="/">🏠 Inicio</a>
+      <a href="/partidos">⚽ Partidos</a>
+      <a href="/estadios">🏟️ Estadios</a>
+      <a href="/restaurantes">🍽️ Restaurantes</a>
+      <a href="/lugares">🗺️ Turismo</a>
+      <a href="/transporte">🚇 Transporte</a>
+      <a href="/funciones">📊 Estadísticas</a>
+
+      <% if(usuario){ %>
+        <a href="/itinerario">📅 Mi itinerario</a>
+
+        <% if(usuario.tipo_usuario === 'admin' || usuario.tipo_usuario === 'editor'){ %>
+          <a href="/transacciones">⚙️ Administración</a>
+        <% } %>
+
+        <% if(usuario.tipo_usuario === 'admin'){ %>
+          <a href="/bitacora">📋 Historial</a>
+        <% } %>
+
+        <a href="/logout">🚪 Cerrar sesión</a>
+      <% } else { %>
+        <a href="/login">🔑 Iniciar sesión</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <main class="container">

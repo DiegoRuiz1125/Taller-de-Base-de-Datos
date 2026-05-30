@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+
+<h2>⚽ Partidos en México</h2>
+<p class="muted">
+Consulta los encuentros programados en las sedes mexicanas del Mundial 2026.
+</p>
+
+<div class="match-grid">
+  <% partidos.forEach(p => { %>
+    <article class="match-card">
+
+      <div class="match-stadium">
+        <img src="<%= p.estadio_img || '/img/estadios/azteca.svg' %>" alt="<%= p.nombre_estadio %>">
+      </div>
+
+      <div class="match-body">
+        <span class="phase"><%= p.fase %></span>
+
+        <div class="teams">
+          <div class="team">
+            <img src="<%= p.equipo_local_img || '/img/equipos/por-definir.svg' %>" alt="<%= p.equipo_local %>">
+            <strong><%= p.equipo_local %></strong>
+          </div>
+
+          <div class="vs">VS</div>
+
+          <div class="team">
+            <img src="<%= p.equipo_visitante_img || '/img/equipos/por-definir.svg' %>" alt="<%= p.equipo_visitante %>">
+            <strong><%= p.equipo_visitante %></strong>
+          </div>
+        </div>
+
+        <div class="match-info">
+          <span>📅 <%= p.fecha.toISOString ? p.fecha.toISOString().slice(0,10) : p.fecha %></span>
+          <span>🕒 <%= p.hora %></span>
+          <span>🏟️ <%= p.nombre_estadio %></span>
+          <span>📍 <%= p.nombre_ciudad %></span>
+        </div>
+      </div>
+
+    </article>
+  <% }) %>
+</div>
+
+<%- include('partials/footer') %>

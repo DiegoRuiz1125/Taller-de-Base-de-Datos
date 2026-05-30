@@ -1,0 +1,73 @@
+<%- include('partials/header') %>
+
+<h2>📅 Mi itinerario</h2>
+
+<p class="muted">
+Organiza tus partidos y visitas gastronómicas durante el Mundial 2026.
+</p>
+
+<div class="grid two">
+
+  <form class="form-card" method="POST" action="/itinerario/partido">
+    <h3>⚽ Agendar partido</h3>
+
+    <select name="id_partido" required>
+      <% partidos.forEach(p => { %>
+        <option value="<%= p.id_partido %>">
+          <%= p.equipo_local %> vs <%= p.equipo_visitante %> - <%= p.nombre_estadio %>
+        </option>
+      <% }) %>
+    </select>
+
+    <input type="date" name="fecha" required>
+    <input type="time" name="hora" required>
+    <textarea name="descripcion" placeholder="Notas para tu visita"></textarea>
+
+    <button class="btn" type="submit">Agregar a mi itinerario</button>
+  </form>
+
+  <form class="form-card" method="POST" action="/itinerario/restaurante">
+    <h3>🍴 Agendar restaurante</h3>
+
+    <select name="id_restaurante" required>
+      <% restaurantes.forEach(r => { %>
+        <option value="<%= r.id_restaurante %>">
+          <%= r.nombre_restaurante %>
+        </option>
+      <% }) %>
+    </select>
+
+    <input type="date" name="fecha" required>
+    <input type="time" name="hora" required>
+    <textarea name="descripcion" placeholder="Notas de la visita"></textarea>
+
+    <button class="btn" type="submit">Agregar a mi itinerario</button>
+  </form>
+
+</div>
+
+<h2 style="margin-top:35px;">🗂️ Actividades agendadas</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Hora</th>
+      <th>Tipo</th>
+      <th>Descripción</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% itinerario.forEach(i => { %>
+      <tr>
+        <td><%= i.fecha.toISOString ? i.fecha.toISOString().slice(0,10) : i.fecha %></td>
+        <td><%= i.hora %></td>
+        <td><%= i.tipo_actividad %></td>
+        <td><%= i.descripcion || 'Sin descripción' %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('partials/footer') %>

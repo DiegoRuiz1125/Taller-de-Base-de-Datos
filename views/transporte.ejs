@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<h2>Transporte</h2>
+<p class="muted">Consulta directa a la tabla <code>transporte</code> relacionada con <code>ciudad</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tipo</th>
+      <th>Servicio</th>
+      <th>Costo aprox.</th>
+      <th>Ciudad</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% transportes.forEach(t => { %>
+      <tr>
+        <td><%= t.id_transporte %></td>
+        <td><%= t.tipo_transporte %></td>
+        <td><%= t.nombre_servicio %></td>
+        <td>$<%= t.costo_aprox %></td>
+        <td><%= t.nombre_ciudad %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('partials/footer') %>

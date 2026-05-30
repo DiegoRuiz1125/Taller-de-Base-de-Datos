@@ -1,0 +1,187 @@
+<%- include('partials/header') %>
+
+<h2>⚙️ Panel de Administración</h2>
+
+<p class="muted">
+Desde este panel podrás registrar, actualizar, editar y eliminar información principal de Plan Mundial MX.
+</p>
+
+<div class="grid two">
+
+  <!-- REGISTRAR RESTAURANTE -->
+  <form class="form-card" method="POST" action="/transacciones/restaurante">
+    <h3>🍽️ Registrar restaurante</h3>
+    <p class="muted">Agrega nuevas opciones gastronómicas para los visitantes.</p>
+
+    <input name="nombre" placeholder="Nombre del restaurante" required>
+    <input name="tipo_comida" placeholder="Tipo de comida" required>
+    <input name="rango_precio" placeholder="Rango de precio, ejemplo $$" required>
+    <input name="direccion" placeholder="Dirección" required>
+
+    <label>Hora de apertura</label>
+    <input type="time" name="hora_apertura" required>
+
+    <label>Hora de cierre</label>
+    <input type="time" name="hora_cierre" required>
+
+    <input name="sitio_web" placeholder="Sitio web">
+    <input name="ruta_imagen" placeholder="Ruta de imagen, ejemplo /img/restaurantes/el-cardenal.jpg">
+
+    <select name="id_ciudad" required>
+      <% ciudades.forEach(c => { %>
+        <option value="<%= c.id_ciudad %>"><%= c.nombre_ciudad %></option>
+      <% }) %>
+    </select>
+
+    <button class="btn" type="submit">Agregar restaurante</button>
+  </form>
+
+  <!-- ACTUALIZAR TRANSPORTE -->
+  <form class="form-card" method="POST" action="/transacciones/transporte">
+    <h3>🚇 Actualizar costo de transporte</h3>
+    <p class="muted">Modifica el costo aproximado de un servicio de transporte.</p>
+
+    <select name="id_transporte" required>
+      <% transportes.forEach(t => { %>
+        <option value="<%= t.id_transporte %>">
+          <%= t.nombre_servicio %> - $<%= t.costo_aprox %>
+        </option>
+      <% }) %>
+    </select>
+
+    <input type="number" step="0.01" name="nuevo_costo" placeholder="Nuevo costo" required>
+    <button class="btn" type="submit">Actualizar costo</button>
+  </form>
+
+  <!-- REGISTRAR PARTIDO -->
+  <form class="form-card" method="POST" action="/transacciones/partido">
+    <h3>⚽ Registrar partido</h3>
+    <p class="muted">Agrega un nuevo partido al calendario de México.</p>
+
+    <input type="date" name="fecha" required>
+    <input type="time" name="hora" required>
+    <input name="fase" placeholder="Fase del torneo" required>
+
+    <select name="id_estadio" required>
+      <% estadios.forEach(e => { %>
+        <option value="<%= e.id_estadio %>"><%= e.nombre_estadio %></option>
+      <% }) %>
+    </select>
+
+    <select name="id_equipo_local" required>
+      <% equipos.forEach(e => { %>
+        <option value="<%= e.id_equipo %>"><%= e.nombre_equipo %></option>
+      <% }) %>
+    </select>
+
+    <select name="id_equipo_visitante" required>
+      <% equipos.forEach(e => { %>
+        <option value="<%= e.id_equipo %>"><%= e.nombre_equipo %></option>
+      <% }) %>
+    </select>
+
+    <button class="btn" type="submit">Agregar partido</button>
+  </form>
+
+</div>
+
+<hr>
+
+<h2>🍽️ Restaurantes registrados</h2>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Tipo</th>
+      <th>Precio</th>
+      <th>Ciudad</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% restaurantes.forEach(r => { %>
+      <tr>
+        <td><%= r.nombre_restaurante %></td>
+        <td><%= r.tipo_comida %></td>
+        <td><%= r.rango_precio %></td>
+        <td><%= r.nombre_ciudad %></td>
+        <td>
+          <a class="btn" href="/admin/restaurante/editar/<%= r.id_restaurante %>">Editar</a>
+
+          <form method="POST" action="/admin/restaurante/eliminar/<%= r.id_restaurante %>" style="display:inline;">
+            <button class="btn danger" type="submit">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<h2>⚽ Partidos registrados</h2>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Hora</th>
+      <th>Fase</th>
+      <th>Estadio</th>
+      <th>Local</th>
+      <th>Visitante</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% partidos.forEach(p => { %>
+      <tr>
+        <td><%= p.fecha.toISOString ? p.fecha.toISOString().substring(0,10) : p.fecha %></td>
+        <td><%= p.hora %></td>
+        <td><%= p.fase %></td>
+        <td><%= p.nombre_estadio %></td>
+        <td><%= p.equipo_local %></td>
+        <td><%= p.equipo_visitante %></td>
+        <td>
+          <a class="btn" href="/admin/partido/editar/<%= p.id_partido %>">Editar</a>
+
+          <form method="POST" action="/admin/partido/eliminar/<%= p.id_partido %>" style="display:inline;">
+            <button class="btn danger" type="submit">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<h2>🚇 Transporte registrado</h2>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Tipo</th>
+      <th>Servicio</th>
+      <th>Costo</th>
+      <th>Ciudad</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% transportes.forEach(t => { %>
+      <tr>
+        <td><%= t.tipo_transporte %></td>
+        <td><%= t.nombre_servicio %></td>
+        <td>$<%= t.costo_aprox %></td>
+        <td><%= t.nombre_ciudad || '' %></td>
+        <td>
+          <a class="btn" href="/admin/transporte/editar/<%= t.id_transporte %>">Editar</a>
+
+          <form method="POST" action="/admin/transporte/eliminar/<%= t.id_transporte %>" style="display:inline;">
+            <button class="btn danger" type="submit">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('partials/footer') %>

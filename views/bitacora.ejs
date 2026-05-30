@@ -1,0 +1,97 @@
+<%- include('partials/header') %>
+
+<h2>📋 Historial de actividades</h2>
+
+<p class="muted">
+Aquí se muestran las acciones realizadas dentro de la plataforma.
+Esta información permite dar seguimiento a los cambios realizados por los administradores y mantener un control sobre la información registrada.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Actividad</th>
+      <th>Responsable</th>
+      <th>Fecha y hora</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+```
+<% registros.forEach(b => { %>
+
+  <tr>
+
+    <td>
+
+      <% if(b.operacion === 'INSERT'){ %>
+
+        <% if(b.tabla_origen === 'restaurante'){ %>
+          Se agregó un nuevo restaurante al sistema.
+        <% } else if(b.tabla_origen === 'usuario'){ %>
+          Se registró un nuevo usuario.
+        <% } else if(b.tabla_origen === 'partido'){ %>
+          Se programó un nuevo partido.
+        <% } else if(b.tabla_origen === 'transporte'){ %>
+          Se registró un nuevo medio de transporte.
+        <% } else if(b.tabla_origen === 'lugar_turistico'){ %>
+          Se agregó un nuevo lugar turístico.
+        <% } else { %>
+          Se agregó un nuevo registro.
+        <% } %>
+
+      <% } else if(b.operacion === 'UPDATE'){ %>
+
+        <% if(b.tabla_origen === 'restaurante'){ %>
+          Se actualizó la información de un restaurante.
+        <% } else if(b.tabla_origen === 'usuario'){ %>
+          Se modificó la información de un usuario.
+        <% } else if(b.tabla_origen === 'partido'){ %>
+          Se actualizó la información de un partido.
+        <% } else if(b.tabla_origen === 'transporte'){ %>
+          Se modificó la información de transporte.
+        <% } else if(b.tabla_origen === 'lugar_turistico'){ %>
+          Se actualizó la información de un lugar turístico.
+        <% } else { %>
+          Se modificó un registro existente.
+        <% } %>
+
+      <% } else if(b.operacion === 'DELETE'){ %>
+
+        <% if(b.tabla_origen === 'restaurante'){ %>
+          Se eliminó un restaurante del sistema.
+        <% } else if(b.tabla_origen === 'usuario'){ %>
+          Se eliminó un usuario.
+        <% } else if(b.tabla_origen === 'partido'){ %>
+          Se eliminó un partido.
+        <% } else if(b.tabla_origen === 'transporte'){ %>
+          Se eliminó un registro de transporte.
+        <% } else if(b.tabla_origen === 'lugar_turistico'){ %>
+          Se eliminó un lugar turístico.
+        <% } else { %>
+          Se eliminó un registro.
+        <% } %>
+
+      <% } %>
+
+    </td>
+
+    <td>
+      Administrador
+    </td>
+
+    <td>
+      <%= b.fecha_hora.toISOString ? b.fecha_hora.toISOString().replace('T',' ').slice(0,19) : b.fecha_hora %>
+    </td>
+
+  </tr>
+
+<% }) %>
+```
+
+  </tbody>
+
+</table>
+
+<%- include('partials/footer') %>

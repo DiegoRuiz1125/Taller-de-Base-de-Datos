@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div>
+    <h2>Vive el Mundial 2026 en México</h2>
+    <p>
+      Plan Mundial MX reúne partidos, estadios, gastronomía, transporte y lugares turísticos
+      para que cada visitante pueda organizar su experiencia de forma sencilla.
+    </p>
+    <a class="btn" href="/partidos">⚽ Ver partidos</a>
+  </div>
+
+  <div class="hero-card">
+    <span>Partidos en México</span>
+    <strong><%= totalPartidos %></strong>
+  </div>
+</section>
+
+<section>
+  <h2>Próximos encuentros</h2>
+  <p class="muted">Una vista rápida de los partidos más cercanos registrados en la plataforma.</p>
+
+  <div class="match-grid">
+    <% partidos.forEach(p => { %>
+      <article class="match-card">
+        <div class="match-stadium">
+          <img src="<%= p.estadio_img || '/img/estadios/azteca.jpg' %>" alt="<%= p.nombre_estadio %>">
+        </div>
+
+        <div class="match-body">
+          <span class="phase"><%= p.fase %></span>
+
+          <div class="teams">
+            <div class="team">
+              <img src="<%= p.equipo_local_img || '/img/equipos/por-definir.svg' %>" alt="<%= p.equipo_local %>">
+              <strong><%= p.equipo_local %></strong>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="team">
+              <img src="<%= p.equipo_visitante_img || '/img/equipos/por-definir.svg' %>" alt="<%= p.equipo_visitante %>">
+              <strong><%= p.equipo_visitante %></strong>
+            </div>
+          </div>
+
+          <div class="match-info">
+            <span>📅 <%= p.fecha.toISOString ? p.fecha.toISOString().slice(0,10) : p.fecha %></span>
+            <span>🕒 <%= p.hora %></span>
+            <span>🏟️ <%= p.nombre_estadio %></span>
+            <span>📍 <%= p.nombre_ciudad %></span>
+          </div>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

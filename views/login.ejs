@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+
+<div class="form-card" style="max-width:500px;margin:auto">
+
+    <h2>Iniciar sesión</h2>
+
+    <% if(error){ %>
+        <p style="color:#ef4444">
+            <%= error %>
+        </p>
+    <% } %>
+
+    <form method="POST" action="/login">
+
+        <label>Correo</label>
+        <input
+            type="email"
+            name="correo"
+            required
+        >
+
+        <label>Contraseña</label>
+        <input
+            type="password"
+            name="contrasena"
+            required
+        >
+
+        <button
+            class="btn"
+            type="submit"
+        >
+            Entrar
+        </button>
+
+    </form>
+
+</div>
+
+<%- include('partials/footer') %>

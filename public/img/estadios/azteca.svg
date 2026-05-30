@@ -1,0 +1,12 @@
+<svg width="900" height="520" viewBox="0 0 900 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="520" rx="36" fill="#D9FFF8"/>
+<rect x="70" y="70" width="760" height="380" rx="36" fill="#FFFFFF"/>
+<ellipse cx="450" cy="300" rx="320" ry="130" fill="#0F8A5F"/>
+<ellipse cx="450" cy="300" rx="210" ry="75" fill="#10B981"/>
+<rect x="210" y="206" width="480" height="188" rx="18" stroke="#E5E7EB" stroke-width="10"/>
+<line x1="450" y1="206" x2="450" y2="394" stroke="#E5E7EB" stroke-width="10"/>
+<circle cx="450" cy="300" r="42" stroke="#E5E7EB" stroke-width="10"/>
+<path d="M120 248C190 140 310 100 450 100C590 100 710 140 780 248" stroke="#0B6E4F" stroke-width="55" stroke-linecap="round"/>
+<path d="M135 355C215 430 320 455 450 455C580 455 685 430 765 355" stroke="#0B6E4F" stroke-width="55" stroke-linecap="round"/>
+<text x="450" y="55" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="800" fill="#0B6E4F">Estadio Azteca</text>
+</svg>

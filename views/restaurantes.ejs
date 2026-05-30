@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+
+<h2>🍽️ Restaurantes recomendados</h2>
+<p class="muted">
+Opciones gastronómicas en las ciudades sede de México para visitantes del Mundial 2026.
+</p>
+
+<div class="grid">
+  <% restaurantes.forEach(r => { %>
+    <article class="card">
+      <img
+        src="<%= r.ruta_imagen || '/img/restaurantes/default.jpg' %>"
+        alt="<%= r.nombre_restaurante %>"
+        style="width:100%; height:180px; object-fit:cover; border-radius:18px; margin-bottom:15px;"
+      >
+
+      <h3><%= r.nombre_restaurante %></h3>
+
+      <p><strong>🍴 Tipo:</strong> <%= r.tipo_comida || 'No especificado' %></p>
+      <p><strong>💰 Rango:</strong> <%= r.rango_precio || 'No especificado' %></p>
+      <p><strong>📍 Dirección:</strong> <%= r.direccion || 'No disponible' %></p>
+      <p><strong>🏙️ Ciudad:</strong> <%= r.nombre_ciudad %></p>
+
+      <% if(r.hora_apertura && r.hora_cierre){ %>
+        <p>
+          <strong>🕒 Horario:</strong>
+          <%= r.hora_apertura %> - <%= r.hora_cierre %>
+        </p>
+      <% } %>
+
+      <% if(r.sitio_web){ %>
+        <a class="btn" href="<%= r.sitio_web %>" target="_blank">
+          Visitar sitio
+        </a>
+      <% } %>
+    </article>
+  <% }) %>
+</div>
+
+<%- include('partials/footer') %>
